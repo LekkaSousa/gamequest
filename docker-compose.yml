@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  api-gateway:
+    build: ./services/api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - JWT_SECRET=gamequest-super-secret-key-2024
+      - AUTH_SERVICE_URL=http://auth-service:3001
+      - QUEST_SERVICE_URL=http://quest-service:3002
+      - RANKING_SERVICE_URL=http://ranking-service:3003
+    depends_on:
+      - auth-service
+      - quest-service
+      - ranking-service
+    restart: unless-stopped
+
+  auth-service:
+    build: ./services/auth-service
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - JWT_SECRET=gamequest-super-secret-key-2024
+    restart: unless-stopped
+
+  quest-service:
+    build: ./services/quest-service
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+      - JWT_SECRET=gamequest-super-secret-key-2024
+    restart: unless-stopped
+
+  ranking-service:
+    build: ./services/ranking-service
+    ports:
+      - "3003:3003"
+    environment:
+      - PORT=3003
+      - JWT_SECRET=gamequest-super-secret-key-2024
+    restart: unless-stopped
